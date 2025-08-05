@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnos</title>
+    <!-- CSS -->
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <!-- Logo consultorio -->
+             <img src="Imagenes/logo_consultorio.img.png" alt="logo Consultorio">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li class="activo"><a href="turnos.html">Turnos</a></li>
+                <li><a href="#">Informes</a></li>
+                <li><a href="#">Ubicacion</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="contenedor-turnos">
+    
+        <!-- Columna izquierda -->
+        <div class="columna_izquierda">
+            <h2>Agendar turno</h2>
+            <p>Desde aquí podrá sacar turno con la doctora en los días y horarios disponibles</p>
+
+            <div id="mesActual"></div>
+            <div id="calendario"></div>
+            <div id="horarios"></div>
+
+            <form id="formTurno" style="display: none;">
+                <h3>Completar datos del turno</h3>
+                <input type="text" id="nombre" placeholder="Nombre y Apellido" required />
+                <input type="email" id="email" placeholder="Email" required />
+                <textarea id="comentario" placeholder="Comentario"></textarea>
+                <input type="hidden" id="fechaSeleccionada" />
+                <input type="hidden" id="horaSeleccionada" />
+                <button type="submit">Confirmar Turno</button>
+            </form>
+
+                <div id="resultadoTurno"></div>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="columna_derecha">
+            <div id="turnosGuardados"></div>
+        </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="logo">
+            <!-- Logo consultorio -->
+             <img src="Imagenes/logo_consultorio.img.png" alt="logo Consultorio">
+        </div>
+
+        <p>&copy; 2025 Consultorio Medico. Todos los derechos reservados.</p>
+
+        <div class="redes-sociales">
+            <a href="" target="_blank">WhatsApp </a>
+            <a href="https://www.instagram.com/m.p.dermatologia?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a>
+        </div>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>

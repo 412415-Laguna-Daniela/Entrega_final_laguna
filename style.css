@@ -1,0 +1,274 @@
+/* Reset básico */
+* { /*selector universal*/
+  margin: 0; /*Quita todos los márgenes externos por defecto que traen los navegadores*/
+  padding: 0; /*Quita todos los rellenos internos por defecto*/
+  box-sizing: border-box; /*Cambia el modelo de caja: hace que el ancho y alto de un 
+                        elemento incluyan el padding y el borde*/
+}
+
+body {
+  font-family: 'Georgia', serif; /* Usa la fuente Georgia si está disponible, si no está,
+                                usará cualquier fuente serif disponible en el sistema*/
+  color: #2d2d2d;
+  background-color: #fff;
+}
+
+/*header*/
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* pone el logo a la izquierda y el nav a la derecha */
+  padding: 1rem 2rem;
+  background: #f5f5f5;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo img {
+  height: 150px;
+}
+
+nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+}
+
+nav li {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+nav li.activo {
+  background-color: #d0b5e2;
+  padding: 0.3rem 0.7rem;
+  border-radius: 10px;
+}
+
+/* Main*/
+.Bienvenida {
+  background-image: url('Imagenes/dermatologia-Juan-Cardona.jpg'); /* Usa aquí la imagen de fondo real */
+  background-size: cover;
+  background-position: center;
+  height: 60vh;
+  display: flex;
+  align-items: center; /* Centra verticalmente los elementos dentro del contenedor */
+  justify-content: center; /* Centra horizontalmente los elementos dentro del contenedor */
+  position: relative;
+  color: #110606;
+  text-align: center;
+  overflow: hidden;
+}
+
+.Bienvenida .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.4); /* Blanco con 40% de opacidad */
+  z-index: 1;
+}
+
+.Bienvenida-texto {
+  position: relative;
+  z-index: 2;
+}
+
+.Bienvenida-texto h1 {
+  font-size: 3rem;
+  background-color: rgba(255, 255, 255, 0.103);
+  color: #1c1414;
+  padding: 1rem;
+  font-weight: 300;
+}
+
+.Bienvenida-texto p {
+  max-width: 800px;
+  margin: 0 auto 1rem auto;
+}
+
+.contenedor-turnos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 2rem 4rem;
+  background-color: #ffffff;
+  align-items: flex-start;
+}
+
+.columna_izquierda {
+  flex: 1;
+  min-width: 300px;
+}
+
+.columna_izquierda h2 {
+  margin-bottom: 1rem;
+}
+
+.columna_izquierda p {
+  margin-bottom: 2rem;
+}
+
+#mesActual {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #b33b79;
+}
+
+.input-doble {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.input-doble input {
+  flex: 1;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #cdb8d2;
+  font-family: inherit;
+}
+
+form textarea {
+  height: 120px;
+  resize: none;
+}
+
+form button {
+  background-color: #b33b79;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  max-width: 500px;
+  margin: 20px auto;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#calendario .dia-header {
+  font-weight: bold;
+  text-align: center;
+  color: #444;
+  padding: 5px 0;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+}
+
+#calendario button {
+  padding: 12px;
+  background: #f3faff;
+  border: none;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: #222;
+}
+
+#calendario button:hover {
+  background-color: #c6e2ff;
+}
+
+#calendario button:disabled {
+  background-color: #ddd;
+  cursor: not-allowed;
+  color: #999;
+}
+
+.columna_derecha {
+  flex: 1;
+  min-width: 300px;
+  background-color: #f9f9f9;
+  padding: 1.5rem;
+  border-left: 2px solid #e0e0e0;
+  border-radius: 10px;
+}
+
+.columna_derecha h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: #b33b79;
+}
+
+.columna_izquierda h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: #1c1414;
+}
+
+#turnosGuardados {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+#horarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+@media screen and (max-width: 768px) {
+  .columna_izquierda {
+    flex-direction: column;
+  }
+
+  .columna_derecha {
+    border-left: none;
+    border-top: 2px solid #e0e0e0;
+    margin-top: 2rem;
+  }
+}
+
+/* Footer */
+footer {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.footer-logo img {
+  height: 30px;
+  margin-bottom: 0.5rem;
+}
+
+.redes img {
+  height: 20px;
+  margin: 0 0.5rem;
+}
