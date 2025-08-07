@@ -129,21 +129,44 @@ document.addEventListener("DOMContentLoaded", () => {
     turnos.push(turno);
     localStorage.setItem("turnos", JSON.stringify(turnos));
 
-    mostrarResultado("✅ Turno guardado con éxito");
-    formTurno.reset();
-    formTurno.style.display = "none";
-    horariosDiv.innerHTML = "";
-    calendario.innerHTML = "";
-    generarCalendario();
-    mostrarTurnosGuardados();
+    mostrarResultado("⏳ Guardando turno, por favor espera...", "info");
+
+    setTimeout(() => {
+      try {
+        const turnos = obtenerTurnos();
+        turnos.push(turno);
+        localStorage.setItem("turnos", JSON.stringify(turnos));
+
+        mostrarResultado("✅ Turno guardado con éxito", "success");
+        formTurno.reset();
+        formTurno.style.display = "none";
+        horariosDiv.innerHTML = "";
+        calendario.innerHTML = "";
+        generarCalendario();
+        mostrarTurnosGuardados();
+      } catch (error) {
+        console.error("Error al guardar el turno:", error);
+        mostrarResultado("❌ Error al guardar el turno. Intentalo nuevamente.", "error");
+      }
+    }, 2000);
   });
 
-  function mostrarResultado(mensaje, clase = "success") {
-    resultado.innerHTML = `<p class="${clase}">${mensaje}</p>`;
+  function mostrarResultado(mensaje, tipo = "success") {
+    Swal.fire({
+      icon: tipo, // "success", "error", "info", "warning"
+      title: mensaje,
+      showConfirmButton: false,
+      timer: 2000
+    });
   }
 
   function obtenerTurnos() {
-    return JSON.parse(localStorage.getItem("turnos")) || [];
+    try {
+      return JSON.parse(localStorage.getItem("turnos")) || [];
+    } catch (error) {
+      console.error("Error al leer los turnos:", error);
+      return [];
+    }
   }
 
   function mostrarTurnosGuardados() {
